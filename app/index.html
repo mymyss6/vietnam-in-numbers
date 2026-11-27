@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vietnam in Numbers — National Statistics 2024</title>
+<meta name="description" content="Vietnam's national statistics for 2024: population, economy, trade and investment, with every figure sourced. An original site that works offline.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="topnav">
+  <div class="topnav__inner">
+    <a class="brand" href="#top">Vietnam <em>in Numbers</em></a>
+    <nav aria-label="Sections">
+      <a href="#population">Population</a>
+      <a href="#economy">Economy</a>
+      <a href="#trade">Trade</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page" id="top">
+  <section class="hero" aria-labelledby="page-title">
+    <p class="hero__eyebrow">National statistics · Vietnam · 2024</p>
+    <h1 id="page-title">Vietnam in Numbers</h1>
+    <p class="hero__lede">A country of <strong>102.3 million people</strong> whose economy grew
+      <strong>7.09%</strong> in 2024 — and whose exports passed
+      <strong>$400 billion for the first time</strong>, at $405.53B. Every figure below
+      is published, sourced and dated.</p>
+    <div class="kpi-grid" id="kpi-grid"></div>
+  </section>
+
+  <section class="section" id="population" aria-labelledby="population-title">
+    <p class="section__no">01 · People</p>
+    <h2 id="population-title">Population</h2>
+    <p class="section__intro">Vietnam is the 3rd most populous country in Southeast Asia and the
+      16th in the world. Switch the year to compare the intercensal survey total
+      with the latest published average.</p>
+    <div class="control-row">
+      <p class="control-label">Show figures for</p>
+      <div class="segmented" role="group" aria-label="Population year">
+        <button type="button" data-pop-year="2024">2024</button>
+        <button type="button" data-pop-year="2025" class="is-active">2025</button>
+      </div>
+      <p class="control-label"><span id="pop-year-label">2025 average</span> — <span id="pop-year-note">GSO estimate</span></p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat">
+        <p class="stat__value" id="pop-total">102.3M</p>
+        <p class="stat__label">Total population</p>
+        <p class="stat__note" id="pop-total-note">+1.0M (+0.99%) vs 2024</p>
+      </div>
+      <div class="stat">
+        <p class="stat__value" id="pop-fertility">1.93</p>
+        <p class="stat__label">Total fertility rate (children per woman)</p>
+        <p class="stat__note">1.91 in 2024</p>
+      </div>
+      <div class="stat">
+        <p class="stat__value" id="pop-young">22.8%</p>
+        <p class="stat__label">Share aged 0–14</p>
+        <p class="stat__note">23.5% in 2024 — the young share is falling</p>
+      </div>
+    </div>
+    <h3>How the population is split</h3>
+    <div id="pop-splits"></div>
+  </section>
+
+  <section class="section" id="economy" aria-labelledby="economy-title">
+    <p class="section__no">02 · Money</p>
+    <h2 id="economy-title">Economy</h2>
+    <p class="section__intro">Growth beat the National Assembly's 6–6.5% target in 2024, on a nominal
+      GDP of about $476 billion. Switch the currency to see the same figures in
+      Vietnamese dong.</p>
+    <div class="control-row">
+      <p class="control-label">Show money in</p>
+      <div class="segmented" role="group" aria-label="Currency">
+        <button type="button" data-currency="usd" class="is-active">USD</button>
+        <button type="button" data-currency="vnd">VND</button>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat">
+        <p class="stat__value" id="gdp-value">$476.3B</p>
+        <p class="stat__label">Nominal GDP, 2024 · GSO</p>
+        <p class="stat__note">World Bank WDI: $467.9B — GSO is the primary figure</p>
+      </div>
+      <div class="stat">
+        <p class="stat__value" id="percapita-value">$4,700</p>
+        <p class="stat__label">GDP per capita, 2024</p>
+        <p class="stat__note">PPP: $16,372 (World Bank WDI)</p>
+      </div>
+      <div class="stat">
+        <p class="stat__value" id="cpi-value">+3.63%</p>
+        <p class="stat__label">Consumer prices, 2024</p>
+        <p class="stat__note">Target: below 4% · Q4: +2.87%</p>
+      </div>
+      <div class="stat">
+        <p class="stat__value" id="productivity-value">221.9M VND / worker</p>
+        <p class="stat__label">Labour productivity, 2024</p>
+        <p class="stat__note">Up the equivalent of $726 per worker vs 2023 (GSO)</p>
+      </div>
+      <div class="stat">
+        <p class="stat__value" id="unemployment-value">1.60%</p>
+        <p class="stat__label">Unemployment rate, 2024</p>
+        <p class="stat__note">World Bank, ILO-modeled estimate — not a GSO figure</p>
+      </div>
+    </div>
+    <div class="chart-box">
+      <h3>Real GDP growth, 2019–2024</h3>
+      <div id="gdp-chart"></div>
+      <p class="chart-detail" id="gdp-detail"></p>
+      <p class="chart-note">Percent per year. Source: World Bank, World Development Indicators.
+        Select a bar to read that year.</p>
+    </div>
+  </section>
+
+  <section class="section" id="trade" aria-labelledby="trade-title">
+    <p class="section__no">03 · Trade &amp; investment</p>
+    <h2 id="trade-title">Trade &amp; investment</h2>
+    <p class="section__intro">Total trade hit an all-time high of $786.29B in 2024. Exports crossed
+      $400B for the first time, and the surplus ran for a 9th straight year.
+      Select a column heading to sort the table.</p>
+    <div class="chart-box">
+      <h3>Exports vs imports, 2024</h3>
+      <div id="trade-chart"></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="indicator" aria-sort="none">Indicator</th>
+            <th data-sort="value" aria-sort="descending" class="num">Value</th>
+            <th class="num">Change vs 2023</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody id="trade-body"></tbody>
+      </table>
+    </div>
+    <ul class="trade-notes" id="trade-notes"></ul>
+  </section>
+
+  <section class="section" id="sources" aria-labelledby="sources-title">
+    <p class="section__no">04 · Sources</p>
+    <h2 id="sources-title">Sources</h2>
+    <p class="section__intro">Every figure on this page comes from a published source, named here
+      with what it covers and when it was published.</p>
+    <ul class="source-list" id="source-list"></ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="page">
+    <p>Vietnam in Numbers — an original site built from published statistics.
+      Figures: General Statistics Office of Viet Nam and World Bank WDI, 2024.
+      This page makes no network requests and stores nothing.</p>
+  </div>
+</footer>
+</body>
+</html>
